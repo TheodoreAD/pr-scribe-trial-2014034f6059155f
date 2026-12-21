@@ -2,7 +2,7 @@
 
 import re
 
-__all__ = ["count_words", "top_words", "unique_words"]
+__all__ = ["count_words", "most_common", "unique_words"]
 
 
 def count_words(text):
@@ -10,7 +10,7 @@ def count_words(text):
     return len(re.findall(r"[A-Za-z']+", text))
 
 
-def top_words(text, n=3):
+def most_common(text, n=3):
     """The `n` most common words, most common first."""
     counts = {}
     for word in re.findall(r"[A-Za-z']+", text.lower()):
