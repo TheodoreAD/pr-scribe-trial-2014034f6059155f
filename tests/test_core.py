@@ -13,6 +13,8 @@ class CoreTest(unittest.TestCase):
         self.assertEqual(tallykit.unique_words("B a b A"), ["b", "a"])
     def test_unique_words_of_none_is_empty(self):
         self.assertEqual(tallykit.unique_words(None), [])
+    def test_load_settings_defaults(self):
+        self.assertEqual(tallykit.load_settings("missing.toml"), {"min_length": 1, "stop_words": []})
 
 
 if __name__ == "__main__":

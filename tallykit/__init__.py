@@ -1,8 +1,9 @@
 """Count words."""
 
 import re
+import tomllib
 
-__all__ = ["count_words", "most_common", "unique_words"]
+__all__ = ["count_words", "load_settings", "most_common", "unique_words"]
 
 
 def count_words(text):
@@ -25,3 +26,13 @@ def unique_words(text):
     for word in re.findall(r"[A-Za-z']+", text.lower()):
         seen.setdefault(word, None)
     return list(seen)
+
+def load_settings(path="tallykit.toml"):
+    """Read `min_length` and `stop_words` from a TOML file; a missing file means the defaults."""
+    settings = {"min_length": 1, "stop_words": []}
+    try:
+        with open(path, "rb") as handle:
+            settings.update(tomllib.load(handle))
+    except FileNotFoundError:
+        pass
+    return settings
