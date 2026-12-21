@@ -9,6 +9,8 @@ class CoreTest(unittest.TestCase):
 
     def test_top_words(self):
         self.assertEqual(tallykit.top_words("b a b", 1), ["b"])
+    def test_unique_words(self):
+        self.assertEqual(tallykit.unique_words("B a b A"), ["b", "a"])
 
 
 if __name__ == "__main__":
