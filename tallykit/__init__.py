@@ -19,7 +19,8 @@ def top_words(text, n=3):
 
 
 def unique_words(text):
-    """The distinct words in `text`, lower-cased, in order of first appearance."""
+    """The distinct words in `text`, lower-cased, in order of first appearance. `None` has none."""
+    text = text or ""
     seen = {}
     for word in re.findall(r"[A-Za-z']+", text.lower()):
         seen.setdefault(word, None)
